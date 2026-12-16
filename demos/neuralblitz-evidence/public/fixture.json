@@ -1,0 +1,26 @@
+{
+  "schema": "NB-EVIDENCE-DEMO/1",
+  "request": {
+    "id": "NB-DEMO-REQUEST-001",
+    "principal": "demo-reviewer",
+    "operation": "multiply",
+    "a": 6,
+    "b": 7
+  },
+  "grant": {
+    "id": "NB-DEMO-GRANT-001",
+    "principal": "demo-reviewer",
+    "capability": "compute:multiply",
+    "requestDigest": "fd2373374bbe1da53f4cf67497e6837f9e8eb3d651ec1af1ed2c09d277bd70d9"
+  },
+  "receipt": {
+    "id": "NB-DEMO-RECEIPT-001",
+    "requestDigest": "fd2373374bbe1da53f4cf67497e6837f9e8eb3d651ec1af1ed2c09d277bd70d9",
+    "grantDigest": "7dd610eccdab44b8268338eb99ed2a2dcf0e75f5b626d079dfa52e3f6435a74e",
+    "result": 42,
+    "keyId": "24b0efb050415fadc09b2638304a911d03362537cd28ed73bf4fd7902f71aaf1",
+    "effectClass": "pure-computation"
+  },
+  "signature": "BYN4XWwnostLhQGi74WCj74h5Son75f5tjNGcjiwzSAwHrJGU3H452NY2n2vfRMVUmLFfsl5S7HpeSjkG8PWDw==",
+  "publicKey": "bQ/vHlSobKb8CJZRIhoHEwvNRM8STMO8yLe8Q+9dUYk="
+}
