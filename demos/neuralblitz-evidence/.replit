@@ -1,0 +1,9 @@
+run = "npm start"
+entrypoint = "server.mjs"
+modules = ["nodejs-22"]
+[deployment]
+run = ["sh", "-c", "npm start"]
+deploymentTarget = "autoscale"
+[[ports]]
+localPort = 3000
+externalPort = 80
