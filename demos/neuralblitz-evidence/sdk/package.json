@@ -1,0 +1,11 @@
+{
+  "name": "@neuralblitz/evidence-sdk",
+  "version": "0.2.0-candidate.1",
+  "private": true,
+  "type": "module",
+  "description": "Isolated, verification-only reference SDK for the NB-EVIDENCE-DEMO/1 profile",
+  "exports": { ".": "./index.mjs" },
+  "bin": { "nb-evidence-verify": "./cli.mjs" },
+  "scripts": { "test": "node --test test/*.test.mjs", "verify:fixture": "node cli.mjs --evidence test/fixtures/fixture.json --trust test/fixtures/trust.json --pin 24b0efb050415fadc09b2638304a911d03362537cd28ed73bf4fd7902f71aaf1" },
+  "engines": { "node": ">=22" }
+}
