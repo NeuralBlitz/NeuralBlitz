@@ -1,0 +1,15 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+import {verifyBundle,tamper,parseBundle,MAX_BYTES} from '../public/verify.mjs';
+const b=JSON.parse(await readFile(new URL('../public/fixture.json',import.meta.url),'utf8'));
+const t=JSON.parse(await readFile(new URL('../public/trust.json',import.meta.url),'utf8'));
+test('original passes every check and recomputes 42',async()=>{const r=await verifyBundle(b,t);assert.equal(r.valid,true);assert.equal(r.computed,42);assert.equal(r.checks.length,7);});
+for(const kind of ['result','request','grant','signature','key'])test('rejects '+kind+' tampering',async()=>assert.equal((await verifyBundle(tamper(b,kind),t)).valid,false));
+test('rejects missing field',async()=>{const x=structuredClone(b);delete x.grant;assert.equal((await verifyBundle(x,t)).valid,false)});
+test('rejects extra field',async()=>{const x=structuredClone(b);x.receipt.extra='x';assert.equal((await verifyBundle(x,t)).valid,false)});
+test('rejects out-of-range inputs',async()=>{const x=structuredClone(b);x.request.a=1000001;assert.equal((await verifyBundle(x,t)).valid,false)});
+test('rejects wrong verifier pin',async()=>assert.equal((await verifyBundle(b,{...t,keyId:'0'.repeat(64)})).valid,false));
+test('rejects malformed JSON',()=>assert.throws(()=>parseBundle('{')));
+test('rejects oversized JSON',()=>assert.throws(()=>parseBundle(' '.repeat(MAX_BYTES+1))));
+test('rejects non-object',async()=>assert.equal((await verifyBundle(null,t)).valid,false));
